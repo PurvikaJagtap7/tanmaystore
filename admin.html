@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Local Store</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+    <div id="login-section" class="admin-login">
+        <div class="login-container">
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+                <p class="login-hint">Default: admin / 123</p>
+            </form>
+            <a href="index.html" class="back-link">Back to Store</a>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <header class="admin-header">
+            <h2>Admin Dashboard</h2>
+            <button id="logout-btn" class="btn btn-secondary">Logout</button>
+        </header>
+
+        <nav class="admin-nav">
+            <button class="nav-btn active" data-section="products">Products</button>
+            <button class="nav-btn" data-section="orders">Orders</button>
+        </nav>
+
+        <main class="admin-content">
+            <section id="products-section" class="admin-section active">
+                <div class="section-header">
+                    <h3>Manage Products</h3>
+                    <button id="add-product-btn" class="btn btn-primary">Add New Product</button>
+                </div>
+
+                <div id="product-form-container" style="display: none;">
+                    <form id="product-form" class="admin-form">
+                        <h4 id="form-title">Add New Product</h4>
+                        <input type="hidden" id="edit-product-id">
+                        
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-description">Description *</label>
+                            <textarea id="product-description" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-price">Price ($) *</label>
+                                <input type="number" id="product-price" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="product-category">Category *</label>
+                                <select id="product-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Clothing">Clothing</option>
+                                    <option value="Home">Home & Garden</option>
+                                    <option value="Books">Books</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Food">Food & Beverages</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-image">Product Image *</label>
+                            <input type="file" id="product-image-file" accept="image/*" style="margin-bottom: 0.5rem;">
+                            <input type="text" id="product-image" placeholder="Or paste image URL" style="margin-top: 0.5rem;">
+                            <div id="image-preview" style="margin-top: 1rem; display: none;">
+                                <img id="preview-img" style="max-width: 200px; border-radius: 5px; border: 1px solid #ddd;" alt="Preview">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Product</button>
+                            <button type="button" id="cancel-form-btn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="products-table">
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Products will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="orders-section" class="admin-section">
+                <div class="section-header">
+                    <h3>Customer Orders</h3>
+                </div>
+
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be loaded dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
